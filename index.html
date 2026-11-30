@@ -240,8 +240,11 @@ $("back").onclick=()=>{if(hist.length)show(hist.pop(),false)};
 
 /* days */
 const now=new Date();const days=[];
-for(let i=1;i<=7;i++)days.push(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i));
-$("cal").innerHTML=days.map((d,i)=>`<button class="page" data-i="${i}" aria-pressed="false"><b>${i===0?"завтра":MS[d.getMonth()]}</b><span>${d.getDate()}</span><em>${WD[d.getDay()]}</em></button>`).join("");
+const nowMin=now.getHours()*60+now.getMinutes();
+const todayOk=nowMin+60<=21*60+30;
+for(let i=todayOk?0:1;i<=7;i++)days.push(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i));
+const isToday=d=>d.getDate()===now.getDate()&&d.getMonth()===now.getMonth();
+$("cal").innerHTML=days.map((d,i)=>`<button class="page" data-i="${i}" aria-pressed="false"><b>${isToday(d)?"сегодня":(d.getDate()===new Date(now.getTime()+864e5).getDate()?"завтра":MS[d.getMonth()])}</b><span>${d.getDate()}</span><em>${WD[d.getDay()]}</em></button>`).join("");
 const dayOk=()=>{$("dayNext").disabled=!(S.day!==null||$("otherTxt").value.trim())};
 $("cal").querySelectorAll(".page").forEach(b=>b.onclick=()=>{
 S.day=S.day===+b.dataset.i?null:+b.dataset.i;
@@ -249,7 +252,7 @@ $("cal").querySelectorAll(".page").forEach(x=>x.setAttribute("aria-pressed",Stri
 dayOk();});
 $("otherBtn").onclick=()=>{$("otherBox").classList.toggle("on");if($("otherBox").classList.contains("on"))$("otherTxt").focus()};
 $("otherTxt").oninput=dayOk;
-$("dayNext").onclick=()=>{S.other=$("otherTxt").value.trim();show(S.day!==null?"s-time":"s-food")};
+$("dayNext").onclick=()=>{S.other=$("otherTxt").value.trim();if(S.day!==null)setTime(S.min);show(S.day!==null?"s-time":"s-food")};
 
 /* clock */
 const MIN=18*60,MAX=21*60+30;
@@ -264,14 +267,16 @@ h+=`<g class="hand" id="hH"><line x1="150" y1="162" x2="150" y2="88" stroke="#12
 h+=`<g class="hand" id="hM"><line x1="150" y1="168" x2="150" y2="40" stroke="#b3122e" stroke-width="3" stroke-linecap="round"/></g>`;
 h+=`<circle cx="150" cy="150" r="8" fill="#121212"/><circle cx="150" cy="150" r="3" fill="#b3122e"/>`;
 $("clock").innerHTML=h}
+const minFor=()=>S.day!==null&&isToday(days[S.day])?Math.max(MIN,Math.ceil((new Date().getHours()*60+new Date().getMinutes()+60)/30)*30):MIN;
 function setTime(m){
-S.min=Math.max(MIN,Math.min(MAX,m));
+const lo=Math.min(minFor(),MAX);
+S.min=Math.max(lo,Math.min(MAX,m));
 const h=Math.floor(S.min/60),mm=S.min%60;
 $("hH").style.transform=`rotate(${((h%12)+mm/60)*30}deg)`;
 $("hM").style.transform=`rotate(${mm*6}deg)`;
 $("readout").textContent=hm(S.min);
 $("clock").setAttribute("aria-valuetext",hm(S.min));
-$("clock").querySelectorAll(".opt").forEach(c=>c.setAttribute("r",+c.dataset.m===S.min?9:5));
+$("clock").querySelectorAll(".opt").forEach(c=>{c.setAttribute("r",+c.dataset.m===S.min?9:5);c.setAttribute("opacity",+c.dataset.m<lo?".2":"1")});
 }
 setTime(S.min);
 function fromPoint(e){
@@ -332,4 +337,3 @@ $("ig").addEventListener("click",()=>{try{navigator.clipboard.writeText(text()).
 }
 </script>
 </body>
-</html>
