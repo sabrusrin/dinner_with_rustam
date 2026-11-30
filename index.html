@@ -3,224 +3,332 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Приглашение на ужин</title>
+<title>Поужинаем вместе?</title>
+<meta property="og:title" content="Поужинаем вместе?">
+<meta property="og:description" content="Выбери вечер, остальное за мной">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: tender, quiet, a little playful
-   IDEA a restaurant table card left at your seat, candlelit
-   PICTURE two glasses and a candle on a wine-red tablecloth, warm glow
-   COLOUR wine #5c1a2c ground, blush paper card, flame #f2a541 accent
-   TYPE Cormorant Garamond for the title, Manrope for the form
-   LAYOUT scene band on top, the card overlaps it in one calm column; same on phone */
-:root{color-scheme:light dark;--bg:light-dark(#5c1a2c,#2a0c15);--wine:#5c1a2c;--card:light-dark(#fff8f5,#1c1013);--ink:light-dark(#2a1218,#f6e6e3);--soft:light-dark(#7a5a60,#c4a7ab);--line:light-dark(#ecd6d2,#4a2a31);--chip:light-dark(#fbeeea,#2a181d);--on:light-dark(#5c1a2c,#f2a541);--onink:light-dark(#fff,#2a0c15);--flame:#f2a541}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:48px}
-.scene{position:relative;height:clamp(190px,32vw,300px);overflow:hidden}
-.scene svg{position:absolute;inset:0;width:100%;height:100%}
-.card{position:relative;max-width:560px;margin:-56px auto 0;margin-inline:max(16px,calc((100% - 560px)/2));background:var(--card);border-radius:18px;padding:clamp(22px,5vw,40px);box-shadow:0 18px 40px rgba(0,0,0,.28)}
-h1{font:600 clamp(40px,8vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em;margin:0 0 12px;color:var(--ink)}
-.lead{margin:0 0 6px;font-size:17px}
-.sign{margin:0 0 26px;color:var(--soft);font:italic 500 20px/1.3 "Cormorant Garamond",Georgia,serif}
-fieldset{border:0;padding:0;margin:0 0 24px}
-legend{font-weight:700;font-size:16px;margin-bottom:10px;padding:0}
-.hint{font-weight:400;color:var(--soft);font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{appearance:none;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);border-radius:12px;min-height:44px;padding:8px 14px;font:500 15px/1.2 Manrope,sans-serif;cursor:pointer;text-align:center;transition:background .15s,border-color .15s}
-.chip:hover{border-color:var(--on)}
-.chip:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
-.chip[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--onink)}
-.day{display:grid;min-width:72px;padding:8px 10px}
-.day b{font-size:13px;font-weight:500;opacity:.8}
-.day span{font-size:18px;font-weight:700;white-space:nowrap}
-.time{white-space:nowrap;font-variant-numeric:tabular-nums}
-label.other{display:block;margin-top:12px;font-size:14px;color:var(--soft)}
-input[type=text],textarea{width:100%;margin-top:6px;font:16px/1.4 Manrope,sans-serif;color:var(--ink);background:var(--chip);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px}
-textarea{min-height:84px;resize:vertical}
-.btn{appearance:none;border:0;width:100%;min-height:54px;border-radius:14px;background:var(--wine);color:#fff;font:700 17px Manrope,sans-serif;cursor:pointer}
-:root[data-theme=dark] .btn{background:var(--flame);color:#2a0c15}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--flame);color:#2a0c15}}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.err{color:#c0392b;font-size:14px;min-height:20px;margin:8px 0 0}
-.done{display:none}
-.done.show{display:block}
-.form.hide{display:none}
-.summary{background:var(--chip);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 18px}
-.summary p{margin:2px 0}
-.summary .big{font:600 30px/1.15 "Cormorant Garamond",Georgia,serif}
-.send{display:grid;gap:10px;margin-bottom:14px}
-.send a,.send button{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--line);background:var(--chip);color:var(--ink)}
-.send a.ig{background:linear-gradient(90deg,#f58529,#dd2a7b 50%,#8134af);border:0;color:#fff}
-.note{font-size:14px;color:var(--soft);margin:0}
-.link{background:none;border:0;color:var(--soft);text-decoration:underline;font:500 14px Manrope,sans-serif;cursor:pointer;padding:10px 0;min-height:44px}
-.flame{transform-origin:50% 100%;animation:flick 2.4s ease-in-out infinite}
-@keyframes flick{0%,100%{transform:scale(1,1)}50%{transform:scale(.94,1.07)}}
-@media(prefers-reduced-motion:reduce){.flame{animation:none}}
+/* VOICE occasion: calm, confident, editorial
+   IDEA a wine-bar menu card: lots of air, big serif, one cherry accent
+   PICTURE two glasses clinking in fine line art, then calendar, clock, plates, ticket
+   COLOUR warm paper #f3efe8, ink #121212, cherry #b3122e
+   TYPE Cormorant Garamond titles, Manrope text, Caveat signature
+   LAYOUT one centred column, one question per screen; same on phone */
+:root{color-scheme:light;--bg:#f3efe8;--card:#fbf9f5;--ink:#121212;--soft:#6f6a64;--line:#ddd5ca;--cherry:#b3122e;--pink:#f4dde0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+.app{position:relative;min-height:100%;display:grid;place-items:center;padding:24px 16px 32px}
+.scr{display:none;width:100%;max-width:420px;animation:in .5s ease both}
+.scr.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:420px;width:100%;margin:0 auto 14px;min-height:44px}
+.top.off{visibility:hidden}
+.back{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.dots{display:flex;gap:6px}
+.dots i{width:22px;height:3px;border-radius:2px;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--cherry)}
+.card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:28px 22px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1;margin:0 0 12px}
+h1{font-size:clamp(52px,15vw,68px)}
+h1 i{color:var(--cherry);font-style:italic}
+h2{font-size:38px}
+.sub{color:var(--soft);margin:0 0 20px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:transform .1s,background .2s}
+.btn:hover{background:var(--cherry)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.25;background:var(--ink)}
+.ghost{background:transparent;color:var(--soft);border:0;font:500 15px Manrope,sans-serif;min-height:44px;width:100%;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cherry);outline-offset:2px}
+
+/* hero */
+.hero{text-align:left}
+.from{font:500 17px Manrope;color:var(--soft);margin:0 0 6px}
+.glasses{display:block;width:100%;height:auto;margin:4px 0 14px}
+.glasses .clink{transform-origin:150px 150px;animation:clink 1.4s .3s ease-in-out both}
+@keyframes clink{0%{transform:translateX(-14px) rotate(-6deg)}60%{transform:translateX(0) rotate(0)}}
+.glasses .clink2{transform-origin:150px 150px;animation:clink2 1.4s .3s ease-in-out both}
+@keyframes clink2{0%{transform:translateX(14px) rotate(6deg)}60%{transform:translateX(0) rotate(0)}}
+.hero p.t{font-size:17px;margin:0 0 12px}
+.sign{font:600 34px/1 Caveat,cursive;color:var(--cherry);margin:2px 0 22px;transform:rotate(-3deg);display:inline-block}
+.row{display:grid;gap:6px}
+
+/* calendar */
+.cal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin:0 -22px;padding-inline:22px;scrollbar-width:none}
+.cal::-webkit-scrollbar{display:none}
+.page{flex:none;scroll-snap-align:start;width:92px;border:1px solid var(--line);padding:0;border-radius:16px;background:#fff;cursor:pointer;overflow:hidden;color:var(--ink);transition:transform .2s,border-color .2s}
+.page b{display:block;border-bottom:1px solid var(--line);font:500 13px Manrope;padding:7px 0;color:var(--soft)}
+.page span{display:block;font:500 46px/1 "Cormorant Garamond",serif;padding:10px 0 2px}
+.page em{display:block;font-style:normal;font-size:13px;color:var(--soft);padding-bottom:10px}
+.page[aria-pressed=true]{transform:translateY(-4px);border-color:var(--cherry);background:var(--cherry);color:#fff}
+.page[aria-pressed=true] b,.page[aria-pressed=true] em{color:#fff;border-color:rgba(255,255,255,.3)}
+.other{margin-top:6px}
+input[type=text],textarea{width:100%;font:16px/1.4 Manrope,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+#otherBox{display:none;margin:4px 0 12px}
+#otherBox.on{display:block}
+
+/* clock */
+.clockbox{display:grid;justify-items:center;gap:4px;margin-bottom:16px}
+#clock{width:min(260px,70vw);height:auto;touch-action:none;cursor:grab;user-select:none}
+#clock text{font-family:"Cormorant Garamond",serif;font-weight:500;fill:var(--ink)}
+.hand{transition:transform .35s cubic-bezier(.3,1.4,.5,1);transform-origin:150px 150px}
+.drag .hand{transition:none}
+.readout{font:500 56px/1 "Cormorant Garamond",serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.hint{font-size:14px;color:var(--soft);margin:0;text-align:center}
+
+/* plates */
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:8px}
+.plate{border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;gap:8px;color:var(--ink);font:500 15px Manrope}
+.plate svg{width:100%;max-width:128px;height:auto;border-radius:50%;transition:transform .25s,box-shadow .25s}
+.plate[aria-pressed=true] svg{transform:scale(1.05);box-shadow:0 0 0 3px var(--cherry)}
+.plate:hover svg{transform:rotate(-6deg)}
+
+/* note */
+textarea{min-height:130px;resize:vertical;background:repeating-linear-gradient(#fff 0 31px,#efe8de 31px 32px);line-height:32px;padding-top:0}
+
+/* ticket */
+.ticket{position:relative;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.ticket .head{background:var(--ink);color:#fff;padding:22px 22px 18px}
+.ticket .head h2{color:#fff;margin:0}
+.ticket .head p{margin:4px 0 0;opacity:.7;font-size:14px}
+.perf{position:relative;height:0;border-top:1.5px dashed var(--line);margin:0 18px}
+.perf:before,.perf:after{content:"";position:absolute;top:-12px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.perf:before{left:-31px}.perf:after{right:-31px}
+.tbody{padding:18px 22px 22px;display:grid;gap:12px}
+.tl{font-size:13px;color:var(--soft)}
+.tv{font:500 28px/1.1 "Cormorant Garamond",serif}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.stamp{position:absolute;right:14px;bottom:14px;width:96px;height:96px;border:2.5px solid var(--cherry);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--cherry);font:700 14px/1.15 Manrope;transform:rotate(-14deg);opacity:.9;animation:stamp .5s .5s cubic-bezier(.2,1.6,.4,1) both}
+.stamp:before{content:"";position:absolute;inset:5px;border:1px solid var(--cherry);border-radius:50%}
+@keyframes stamp{from{transform:rotate(-14deg) scale(2.4);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:.9}}
+.after{margin-top:18px;text-align:center;color:var(--soft)}
+.after p{margin:0 0 14px}
+.ig{background:var(--ink)}
+.note{font-size:14px;color:var(--soft);min-height:20px;margin:10px 0 0;text-align:center;white-space:pre-line}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="scene" aria-hidden="true">
-<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice">
-<defs>
-<radialGradient id="glow" cx="50%" cy="45%" r="45%"><stop offset="0" stop-color="#f2a541" stop-opacity=".55"/><stop offset=".5" stop-color="#c24a3a" stop-opacity=".18"/><stop offset="1" stop-color="#5c1a2c" stop-opacity="0"/></radialGradient>
-<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0c15"/><stop offset="1" stop-color="#5c1a2c"/></linearGradient>
-<linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2438"/><stop offset="1" stop-color="#4a1322"/></linearGradient>
-<linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
-<linearGradient id="wine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b0203f"/><stop offset="1" stop-color="#6a0f24"/></linearGradient>
-<g id="g">
-<path d="M-26 0 C-28 38 -14 58 0 60 C14 58 28 38 26 0 Z" fill="url(#glass)" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
-<path d="M-23 26 C-20 46 -10 56 0 57 C10 56 20 46 23 26 Z" fill="url(#wine)"/>
-<rect x="-2" y="60" width="4" height="46" fill="#fff" opacity=".55"/>
-<ellipse cx="0" cy="108" rx="22" ry="5" fill="#fff" opacity=".45"/>
-<path d="M-18 6 C-19 22 -15 34 -10 40" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<div class="app">
+<div style="width:100%;max-width:420px">
+<div class="top off" id="top"><button class="back" id="back" aria-label="Назад">←</button><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><span style="width:44px"></span></div>
+
+<section class="scr on" id="s-ask">
+<div class="card hero">
+<p class="from">Рустам приглашает</p>
+<h1>Поужинаем <i>вместе?</i></h1>
+<svg class="glasses" viewBox="0 0 300 170" aria-hidden="true">
+<g fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<g class="clink"><path d="M112 22c-6 30-2 56 22 64 10-24 12-50 4-72z"/><path d="M121 57c2 10 6 20 13 25 4-9 6-19 6-28z" fill="#b3122e" stroke="none"/><path d="M134 86l-14 54"/><path d="M104 142l30 6"/></g>
+<g class="clink2"><path d="M188 22c6 30 2 56-22 64-10-24-12-50-4-72z"/><path d="M179 57c-2 10-6 20-13 25-4-9-6-19-6-28z" fill="#b3122e" stroke="none"/><path d="M166 86l14 54"/><path d="M196 142l-30 6"/></g>
+<path d="M150 8v-6M140 12l-4-5M160 12l4-5" stroke="#b3122e"/>
 </g>
-</defs>
-<rect width="800" height="300" fill="url(#wall)"/>
-<g id="bokeh"></g>
-<ellipse cx="400" cy="150" rx="380" ry="190" fill="url(#glow)"/>
-<path d="M0 222 L800 222 L800 300 L0 300 Z" fill="url(#cloth)"/>
-<path d="M0 222 L800 222" stroke="#f2a541" stroke-opacity=".25" stroke-width="2"/>
-<ellipse cx="320" cy="232" rx="40" ry="6" fill="#000" opacity=".25"/>
-<ellipse cx="480" cy="232" rx="40" ry="6" fill="#000" opacity=".25"/>
-<ellipse cx="400" cy="236" rx="30" ry="5" fill="#000" opacity=".3"/>
-<use href="#g" x="320" y="122"/>
-<use href="#g" x="480" y="122" transform="rotate(4 480 230)"/>
-<rect x="388" y="150" width="24" height="84" rx="3" fill="#f6e6d4"/>
-<rect x="388" y="150" width="8" height="84" rx="3" fill="#fff" opacity=".5"/>
-<rect x="404" y="150" width="8" height="84" rx="3" fill="#000" opacity=".08"/>
-<path d="M400 150 L400 140" stroke="#3a2a20" stroke-width="2"/>
-<g class="flame"><path d="M400 106 C410 120 412 132 400 142 C388 132 390 120 400 106 Z" fill="#f2a541"/><path d="M400 120 C405 127 405 134 400 139 C395 134 395 127 400 120 Z" fill="#fff3c4"/></g>
+<path d="M20 160h260" stroke="#ddd5ca" stroke-width="1.5"/>
 </svg>
+<p class="t">Хочу пригласить тебя на ужин: уютное место, вкусная еда и разговор без спешки.</p>
+<p class="t">Выбери вечер и время, когда тебе удобно. Столик и всё остальное беру на себя.</p>
+<div class="sign">Рустам</div>
+<div class="row">
+<button class="btn" id="yes">С удовольствием</button>
+<button class="ghost" id="no">Не в этот раз</button>
 </div>
-
-<main class="card">
-<section class="form" id="form">
-<h1>Поужинаем вместе?</h1>
-<p class="lead">Хочу пригласить тебя на ужин. Выбери вечер и время, когда тебе удобно, а столик и всё остальное я возьму на себя.</p>
-<p class="sign">Рустам</p>
-
-<fieldset>
-<legend>Какой вечер?</legend>
-<div class="chips" id="days" role="group"></div>
-</fieldset>
-
-<fieldset>
-<legend>Во сколько?</legend>
-<div class="chips" id="times" role="group"></div>
-<label class="other" for="otherTime">Или своё время / другой день
-<input type="text" id="otherTime" maxlength="80" placeholder="Например, суббота днём">
-</label>
-</fieldset>
-
-<fieldset>
-<legend>Какую кухню хочется? <span class="hint">необязательно</span></legend>
-<div class="chips" id="food" role="group"></div>
-</fieldset>
-
-<fieldset>
-<legend><label for="msg">Пара слов для меня <span class="hint">необязательно</span></label></legend>
-<textarea id="msg" maxlength="400" placeholder="Что не ешь, где удобнее встретиться, или просто привет"></textarea>
-</fieldset>
-
-<button class="btn" id="go" type="button">Я согласна</button>
-<p class="err" id="err" role="alert"></p>
+</div>
 </section>
 
-<section class="done" id="done" aria-live="polite">
-<h1>Ура, договорились!</h1>
-<div class="summary">
-<p class="big" id="sWhen"></p>
-<p id="sFood"></p>
-<p id="sMsg"></p>
+<section class="scr" id="s-day">
+<div class="card">
+<h2>Какой вечер?</h2>
+<p class="sub">Ближайшая неделя</p>
+<div class="cal" id="cal" role="group" aria-label="Выбор дня"></div>
+<button class="ghost other" id="otherBtn" type="button">Ни один не подходит</button>
+<div id="otherBox"><input type="text" id="otherTxt" maxlength="80" placeholder="Например, в субботу днём"></div>
+<button class="btn" id="dayNext" disabled>Дальше</button>
 </div>
-<p class="lead" id="sentLine">Отправляю ответ...</p>
-<div class="send">
-<a class="ig" id="ig" href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener">Написать мне в Instagram</a>
-<button type="button" id="copy">Скопировать ответ</button>
+</section>
+
+<section class="scr" id="s-time">
+<div class="card">
+<h2>Во сколько?</h2>
+<div class="clockbox">
+<svg id="clock" viewBox="0 0 300 300" role="slider" aria-label="Время" tabindex="0"></svg>
+<div class="readout" id="readout">19:30</div>
+<p class="hint">Покрути стрелку по вечерней части циферблата</p>
 </div>
+<button class="btn" id="timeNext">Дальше</button>
+</div>
+</section>
+
+<section class="scr" id="s-food">
+<div class="card">
+<h2>Что по настроению?</h2>
+<p class="sub">Выбери тарелку</p>
+<div class="plates" id="plates"></div>
+</div>
+</section>
+
+<section class="scr" id="s-note">
+<div class="card">
+<h2>Пара слов для меня</h2>
+<p class="sub">Чего не ешь, откуда тебя забрать или просто привет. Можно пропустить.</p>
+<textarea id="msg" maxlength="400" aria-label="Сообщение"></textarea>
+<div style="height:16px"></div>
+<button class="btn" id="send">Подтвердить бронь</button>
+</div>
+</section>
+
+<section class="scr" id="s-done">
+<div class="ticket">
+<div class="head"><h2>Столик на двоих</h2><p>Бронь подтверждена</p></div>
+<div class="tbody" style="padding-bottom:16px">
+<div><div class="tl">Когда</div><div class="tv" id="tWhen"></div></div>
+<div class="tgrid">
+<div><div class="tl">Время</div><div class="tv" id="tTime"></div></div>
+<div><div class="tl">Кухня</div><div class="tv" id="tFood"></div></div>
+</div>
+</div>
+<div class="perf"></div>
+<div class="tbody" style="padding-right:120px;min-height:124px">
+<div class="tl">Место</div><div class="tv" style="font-size:22px">Выбираю я, скажу заранее</div>
+</div>
+<div class="stamp">ДО<br>ВСТРЕЧИ</div>
+</div>
+<div class="after">
+<p id="sent">Отправляю ответ...</p>
+<a class="btn ig" id="ig" href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener">Написать мне в Instagram</a>
+<button class="ghost" id="copy" style="color:var(--blush)">Скопировать ответ</button>
 <p class="note" id="copied"></p>
-<button class="link" id="back" type="button">Изменить ответ</button>
+</div>
 </section>
-</main>
+
+<section class="scr" id="s-no">
+<div class="card" style="text-align:center">
+<h2>Спасибо, что ответила</h2>
+<p class="sub">Хорошего тебя вечера. Если передумаешь, ты знаешь, где меня найти.</p>
+<button class="ghost" id="undo">Ой, я передумала</button>
+</div>
+</section>
+</div>
+</div>
 
 <script>
 {
-const CONFIG={ig:"",tgToken:"9295035976:AAHnz303PfAWA0W181irQ2v0gjvv08cZg3c",tgChat:"86975680"};
-const WD=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
+const CONFIG={tgToken:"9295035976:AAHnz303PfAWA0W181irQ2v0gjvv08cZg3c",tgChat:"86975680"};
+const $=id=>document.getElementById(id);
+const WD=["вс","пн","вт","ср","чт","пт","сб"];
 const WDL=["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
 const MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
-const TIMES=["18:30","19:00","19:30","20:00","20:30"];
-const FOOD=["Итальянская","Японская","Грузинская","Удиви меня"];
-const st={day:null,time:null,food:null};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MS=["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+const S={day:null,min:19*60+30,other:"",food:null};
+const pad=n=>String(n).padStart(2,"0");
+const hm=m=>pad(Math.floor(m/60))+":"+pad(m%60);
 
-const now=new Date();
-const days=[];
-for(let i=1;i<=7;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);days.push(d)}
-const dayLabel=d=>WDL[d.getDay()]+", "+d.getDate()+" "+MON[d.getMonth()];
 
-$("days").innerHTML=days.map((d,i)=>`<button type="button" class="chip day" id="d${i}" data-k="day" data-v="${i}" aria-pressed="false"><b>${i===0?"Завтра":WD[d.getDay()]}</b><span>${d.getDate()} ${MON[d.getMonth()].slice(0,3)}</span></button>`).join("");
-$("times").innerHTML=TIMES.map((t,i)=>`<button type="button" class="chip time" id="t${i}" data-k="time" data-v="${t}" aria-pressed="false">${t}</button>`).join("");
-$("food").innerHTML=FOOD.map((f,i)=>`<button type="button" class="chip" id="f${i}" data-k="food" data-v="${esc(f)}" aria-pressed="false">${esc(f)}</button>`).join("");
-
-document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
-const k=b.dataset.k,v=b.dataset.v;
-st[k]=st[k]===v?null:v;
-document.querySelectorAll(`.chip[data-k="${k}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===st[k])));
-$("err").textContent="";
-}));
-
-/* bokeh lights in the background */
-{let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;let h="";
-for(let i=0;i<26;i++){const x=r()*800,y=r()*190,rad=4+r()*14;h+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${rad.toFixed(1)}" fill="#f2a541" opacity="${(.06+r()*.18).toFixed(2)}"/>`}
-$("bokeh").innerHTML=h}
-
-function answer(){
-const other=$("otherTime").value.trim();
-const day=st.day!==null?dayLabel(days[+st.day]):"";
-const when=[day,st.time?("в "+st.time):""].filter(Boolean).join(" ");
-return{when,other,food:st.food||"",msg:$("msg").value.trim()};
+/* navigation */
+const steps=["s-day","s-time","s-food","s-note"];
+const hist=[];let cur="s-ask";
+function show(id,push=true){
+if(push)hist.push(cur);cur=id;
+document.querySelectorAll(".scr").forEach(x=>x.classList.toggle("on",x.id===id));
+const k=steps.indexOf(id);
+$("top").classList.toggle("off",k<0);
+[...$("dots").children].forEach((d,i)=>d.classList.toggle("on",i<=k));
+window.scrollTo(0,0);
 }
-function text(a){
-let t="Привет! Я за ужин 🙂\n";
-if(a.when)t+="Когда: "+a.when+"\n";
-if(a.other)t+=(a.when?"Комментарий ко времени: ":"Когда: ")+a.other+"\n";
-if(a.food)t+="Кухня: "+a.food+"\n";
-if(a.msg)t+="\n"+a.msg;
+$("back").onclick=()=>{if(hist.length)show(hist.pop(),false)};
+
+
+/* days */
+const now=new Date();const days=[];
+for(let i=1;i<=7;i++)days.push(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i));
+$("cal").innerHTML=days.map((d,i)=>`<button class="page" data-i="${i}" aria-pressed="false"><b>${i===0?"завтра":MS[d.getMonth()]}</b><span>${d.getDate()}</span><em>${WD[d.getDay()]}</em></button>`).join("");
+const dayOk=()=>{$("dayNext").disabled=!(S.day!==null||$("otherTxt").value.trim())};
+$("cal").querySelectorAll(".page").forEach(b=>b.onclick=()=>{
+S.day=S.day===+b.dataset.i?null:+b.dataset.i;
+$("cal").querySelectorAll(".page").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.i===S.day)));
+dayOk();});
+$("otherBtn").onclick=()=>{$("otherBox").classList.toggle("on");if($("otherBox").classList.contains("on"))$("otherTxt").focus()};
+$("otherTxt").oninput=dayOk;
+$("dayNext").onclick=()=>{S.other=$("otherTxt").value.trim();show(S.day!==null?"s-time":"s-food")};
+
+/* clock */
+const MIN=18*60,MAX=21*60+30;
+const P=(a,r)=>[150+r*Math.sin(a*Math.PI/180),150-r*Math.cos(a*Math.PI/180)];
+{let h=`<circle cx="150" cy="150" r="146" fill="#fff" stroke="#ddd5ca" stroke-width="1.5"/>`;
+const [x1,y1]=P(180,140),[x2,y2]=P(285,140);
+h+=`<path d="M150 150 L${x1.toFixed(1)} ${y1.toFixed(1)} A140 140 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="#f4dde0"/>`;
+for(let i=0;i<60;i++){const a=i*6,[ax,ay]=P(a,138),[bx,by]=P(a,i%5?132:124);h+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${i%5?"#ddd5ca":"#121212"}" stroke-width="${i%5?1:2.5}"/>`}
+for(let n=1;n<=12;n++){const [tx,ty]=P(n*30,104);const ev=n>=6&&n<=9;h+=`<text x="${tx.toFixed(1)}" y="${(ty+9).toFixed(1)}" text-anchor="middle" font-size="${ev?28:22}" ${ev?'style="fill:#b3122e"':'opacity=".45"'}>${n}</text>`}
+for(let m=MIN;m<=MAX;m+=30){const a=180+(m-MIN)/30*15;const [dx,dy]=P(a,128);h+=`<circle class="opt" data-m="${m}" cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="5" fill="#b3122e"/>`}
+h+=`<g class="hand" id="hH"><line x1="150" y1="162" x2="150" y2="88" stroke="#121212" stroke-width="6" stroke-linecap="round"/></g>`;
+h+=`<g class="hand" id="hM"><line x1="150" y1="168" x2="150" y2="40" stroke="#b3122e" stroke-width="3" stroke-linecap="round"/></g>`;
+h+=`<circle cx="150" cy="150" r="8" fill="#121212"/><circle cx="150" cy="150" r="3" fill="#b3122e"/>`;
+$("clock").innerHTML=h}
+function setTime(m){
+S.min=Math.max(MIN,Math.min(MAX,m));
+const h=Math.floor(S.min/60),mm=S.min%60;
+$("hH").style.transform=`rotate(${((h%12)+mm/60)*30}deg)`;
+$("hM").style.transform=`rotate(${mm*6}deg)`;
+$("readout").textContent=hm(S.min);
+$("clock").setAttribute("aria-valuetext",hm(S.min));
+$("clock").querySelectorAll(".opt").forEach(c=>c.setAttribute("r",+c.dataset.m===S.min?9:5));
+}
+setTime(S.min);
+function fromPoint(e){
+const b=$("clock").getBoundingClientRect();
+const x=(e.clientX-b.left)/b.width*300-150,y=(e.clientY-b.top)/b.height*300-150;
+let a=(Math.atan2(x,-y)*180/Math.PI+360)%360;
+if(a<90)a=360;else if(a<180)a=180;
+setTime(MIN+Math.round((Math.min(a,285)-180)/15)*30);
+}
+let dragging=false;
+$("clock").addEventListener("pointerdown",e=>{dragging=true;$("clock").classList.add("drag");$("clock").setPointerCapture(e.pointerId);fromPoint(e)});
+$("clock").addEventListener("pointermove",e=>{if(dragging)fromPoint(e)});
+const stop=()=>{dragging=false;$("clock").classList.remove("drag")};
+$("clock").addEventListener("pointerup",stop);$("clock").addEventListener("pointercancel",stop);
+$("clock").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowUp"){setTime(S.min+30);e.preventDefault()}if(e.key==="ArrowLeft"||e.key==="ArrowDown"){setTime(S.min-30);e.preventDefault()}});
+$("timeNext").onclick=()=>show("s-food");
+
+/* plates */
+const rim=`<circle cx="60" cy="60" r="58" fill="#fff" stroke="#ddd5ca" stroke-width="1.5"/><circle cx="60" cy="60" r="44" fill="#f7f3ee" stroke="#ece5db"/>`;
+const FOOD=[
+["Итальянская",`${rim}<g fill="none" stroke="#f2b84b" stroke-width="3.5" stroke-linecap="round"><path d="M38 62c4-14 30-16 40-4s-4 24-18 22-20-14-10-22 22-6 22 4-10 12-16 8"/><path d="M34 70c6 10 26 16 42 6"/><path d="M40 52c10-10 34-8 42 6"/></g><circle cx="52" cy="60" r="4" fill="#c8362f"/><circle cx="70" cy="68" r="4" fill="#c8362f"/><path d="M64 46l6-4 2 6z" fill="#4f8a3c"/>`],
+["Японская",`${rim}<g><circle cx="46" cy="58" r="13" fill="#1f2a24"/><circle cx="46" cy="58" r="9" fill="#fff"/><circle cx="46" cy="58" r="4" fill="#f27a5b"/><circle cx="74" cy="58" r="13" fill="#1f2a24"/><circle cx="74" cy="58" r="9" fill="#fff"/><circle cx="74" cy="58" r="4" fill="#7cb46a"/><path d="M38 80l46-6" stroke="#b07a4a" stroke-width="3" stroke-linecap="round"/><path d="M40 86l46-6" stroke="#b07a4a" stroke-width="3" stroke-linecap="round"/></g>`],
+["Грузинская",`${rim}<g><path d="M60 34c-3 6-4 8-4 10 2 0 6 0 8 0 0-2-1-4-4-10z" fill="#e9dcc6"/><path d="M42 74c0-16 8-26 18-30 10 4 18 14 18 30 0 6-8 10-18 10s-18-4-18-10z" fill="#f1e6d2" stroke="#d9c7a8" stroke-width="1.5"/><g stroke="#d4bf9c" stroke-width="1.5" fill="none"><path d="M60 46c-6 8-10 18-10 32"/><path d="M60 46c6 8 10 18 10 32"/><path d="M60 46v36"/></g></g>`],
+["Удиви меня",`${rim}<g><path d="M32 76c0-18 12-30 28-30s28 12 28 30z" fill="#d9a441"/><path d="M38 72c2-12 10-20 22-22" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="26" y="76" width="68" height="6" rx="3" fill="#b8862f"/><circle cx="60" cy="42" r="5" fill="#b8862f"/></g>`]];
+$("plates").innerHTML=FOOD.map((f,i)=>`<button class="plate" data-i="${i}" aria-pressed="false"><svg viewBox="0 0 120 120" aria-hidden="true">${f[1]}</svg>${f[0]}</button>`).join("");
+$("plates").querySelectorAll(".plate").forEach(b=>b.onclick=()=>{
+S.food=FOOD[+b.dataset.i][0];
+$("plates").querySelectorAll(".plate").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+setTimeout(()=>show("s-note"),450);});
+
+/* answers */
+function when(){return S.day!==null?WDL[days[S.day].getDay()]+", "+days[S.day].getDate()+" "+MON[days[S.day].getMonth()]:S.other}
+function text(){
+let t="Привет! Я за ужин\n";
+t+="Когда: "+when()+(S.day!==null?" в "+hm(S.min):"")+"\n";
+if(S.day!==null&&S.other)t+="Комментарий: "+S.other+"\n";
+if(S.food)t+="Кухня: "+S.food+"\n";
+const m=$("msg").value.trim();if(m)t+="\n"+m;
 return t.trim();
 }
+function tg(body){return fetch("https://api.telegram.org/bot"+CONFIG.tgToken+"/sendMessage",{method:"POST",mode:"no-cors",body:new URLSearchParams({chat_id:CONFIG.tgChat,text:body})})}
 
-$("go").addEventListener("click",()=>{
-const a=answer();
-if(!a.other&&(st.day===null||!st.time)){$("err").textContent=st.day===null?"Выбери вечер, или напиши своё время ниже":"Выбери время, или напиши своё ниже";return}
-const msg=text(a);
-$("sWhen").textContent=a.when||a.other;
-$("sFood").textContent=[a.when&&a.other?a.other:"",a.food?("Кухня: "+a.food):""].filter(Boolean).join(" · ");
-$("sMsg").textContent=a.msg?("«"+a.msg+"»"):"";
-$("ig").href=CONFIG.ig?("https://ig.me/m/"+encodeURIComponent(CONFIG.ig)):"https://www.instagram.com/direct/inbox/";
-$("copied").textContent="";
-$("form").classList.add("hide");
-$("done").classList.add("show");
-window.scrollTo({top:0,behavior:"smooth"});
-$("sentLine").textContent="Отправляю ответ...";
-const report="Ответ на приглашение на ужин\n\n"+msg+"\n\nОтправлено: "+new Date().toLocaleString("ru-RU");
-fetch("https://api.telegram.org/bot"+CONFIG.tgToken+"/sendMessage",{method:"POST",mode:"no-cors",body:new URLSearchParams({chat_id:CONFIG.tgChat,text:report})})
-.then(()=>{$("sentLine").textContent="Ответ уже у меня. Скоро напишу! А если хочешь, черкни и в Instagram.";})
-.catch(()=>{$("sentLine").textContent="Не получилось отправить автоматически. Нажми кнопку ниже: ответ скопируется, вставь его в наш чат в Instagram.";});
-});
+$("yes").onclick=()=>show("s-day");
+$("no").onclick=()=>{show("s-no");tg("Ответ на приглашение: не в этот раз").catch(()=>{})};
+$("undo").onclick=()=>{tg("Она передумала и открыла приглашение снова").catch(()=>{});show("s-ask")};
 
-$("ig").addEventListener("click",()=>{
-try{navigator.clipboard.writeText(text(answer())).then(()=>{$("copied").textContent="Ответ скопирован, вставь его в наш чат"},()=>{$("copied").textContent=text(answer())})}catch(e){$("copied").textContent=text(answer())}
-});
-$("copy").addEventListener("click",async()=>{
-try{await navigator.clipboard.writeText(text(answer()));$("copied").textContent="Скопировано, вставь в наш чат в Instagram"}
-catch(e){$("copied").textContent=text(answer())}
-});
-$("back").addEventListener("click",()=>{$("done").classList.remove("show");$("form").classList.remove("hide")});
+$("send").onclick=()=>{
+$("tWhen").textContent=when();
+$("tTime").textContent=S.day!==null?hm(S.min):"обсудим";
+$("tFood").textContent=S.food||"любая";
+show("s-done");hist.length=0;
+$("top").classList.add("off");
+const body="Ответ на приглашение на ужин\n\n"+text()+"\n\nОтправлено: "+new Date().toLocaleString("ru-RU");
+tg(body).then(()=>{$("sent").textContent="Ответ уже у меня. Скоро напишу!"}).catch(()=>{$("sent").textContent="Не получилось отправить автоматически. Скопируй ответ и пришли мне в Instagram."});
+};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(text());$("copied").textContent="Скопировано"}catch(e){$("copied").textContent=text()}};
+$("ig").addEventListener("click",()=>{try{navigator.clipboard.writeText(text()).catch(()=>{})}catch(e){}});
 }
 </script>
 </body>
